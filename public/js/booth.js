@@ -96,10 +96,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Tag outer border
     strokeRoundRect(masterCtx, 3, 3, 564, 1134, 12, '#000000', 6);
 
-    // 2. Draw Top 4C NMIMS MPSTME Logo (Proportional scaling - never compressed)
+    // 2. Draw Top 4C NMIMS MPSTME Logo (Prominent larger size, uncompressed)
     if (isLogoLoaded) {
-      const maxH = 125;
-      const maxW = 360;
+      const maxH = 140;
+      const maxW = 440;
       const aspect = (logoImg.naturalWidth || logoImg.width) / (logoImg.naturalHeight || logoImg.height || 1);
       let logoW = maxH * aspect;
       let logoH = maxH;
@@ -110,11 +110,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       const logoX = (570 - logoW) / 2;
-      const logoY = 10 + (130 - logoH) / 2;
+      const logoY = 8 + (140 - logoH) / 2;
 
       masterCtx.drawImage(logoImg, logoX, logoY, logoW, logoH);
     } else {
-      masterCtx.font = '900 64px Inter, sans-serif';
+      masterCtx.font = '900 72px Inter, sans-serif';
       masterCtx.fillStyle = '#000000';
       masterCtx.textAlign = 'center';
       masterCtx.fillText('4C', 285, 100);
@@ -123,11 +123,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // 3. Draw Photo Frame Background (F4F4F5 gray placeholder)
     masterCtx.fillStyle = '#F4F4F5';
     masterCtx.beginPath();
-    masterCtx.roundRect(45, 150, 480, 480, 12);
+    masterCtx.roundRect(45, 155, 480, 480, 12);
     masterCtx.fill();
-    strokeRoundRect(masterCtx, 45, 150, 480, 480, 12, '#000000', 6);
+    strokeRoundRect(masterCtx, 45, 155, 480, 480, 12, '#000000', 6);
 
-    // 4. Center-crop Video Frame to 1:1 Square Slot (480x480)
+    // 4. Center-crop Video Frame to 1:1 Square Slot (480x480) with boosted contrast
     if (video.readyState === video.HAVE_ENOUGH_DATA) {
       const vw = video.videoWidth;
       const vh = video.videoHeight;
@@ -136,14 +136,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const sx = (vw - minDim) / 2;
       const sy = (vh - minDim) / 2;
 
-      // Clip context to rounded rect photo slot (x=45, y=150, w=480, h=480, r=12)
+      // Clip context to rounded rect photo slot (x=45, y=155, w=480, h=480, r=12)
       masterCtx.save();
       masterCtx.beginPath();
-      masterCtx.roundRect(45, 150, 480, 480, 12);
+      masterCtx.roundRect(45, 155, 480, 480, 12);
       masterCtx.clip();
 
+      // Apply light contrast & clarity boost filter for optimal thermal printing
+      masterCtx.filter = 'contrast(1.20) brightness(1.05) saturate(1.08)';
+
       // Mirror horizontally to match natural webcam feel
-      masterCtx.translate(45 + 480, 150);
+      masterCtx.translate(45 + 480, 155);
       masterCtx.scale(-1, 1);
 
       // Draw cropped video frame inside photo slot
@@ -151,20 +154,30 @@ document.addEventListener('DOMContentLoaded', () => {
       masterCtx.restore();
 
       // Re-apply frame border over video
-      strokeRoundRect(masterCtx, 45, 150, 480, 480, 12, '#000000', 6);
+      strokeRoundRect(masterCtx, 45, 155, 480, 480, 12, '#000000', 6);
     }
 
     // 5. Draw Sub-text "Scan to apply" Below Photo
     masterCtx.font = '700 32px Inter, sans-serif';
     masterCtx.fillStyle = '#111111';
     masterCtx.textAlign = 'center';
-    masterCtx.fillText('Scan to apply', 285, 700);
+    masterCtx.fillText('Scan to apply', 285, 695);
 
-    // 6. Draw Bottom QR Code Box & Image
-    strokeRoundRect(masterCtx, 165, 745, 240, 240, 12, '#000000', 4);
+    // 6. Draw Bottom QR Code Box & Image (Larger 280x280 size)
+    const qrBoxSize = 270;
+    const qrBoxX = (570 - qrBoxSize) / 2; // 150
+    const qrBoxY = 725;
+    strokeRoundRect(masterCtx, qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 12, '#000000', 5);
 
     if (isQrLoaded) {
-      masterCtx.drawImage(qrImg, 170, 750, 230, 230);
+      const qrPadding = 6;
+      masterCtx.drawImage(
+        qrImg,
+        qrBoxX + qrPadding,
+        qrBoxY + qrPadding,
+        qrBoxSize - (qrPadding * 2),
+        qrBoxSize - (qrPadding * 2)
+      );
     }
 
     // 7. Mirror master canvas to visible sidebar preview canvas
