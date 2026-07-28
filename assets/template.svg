@@ -12,15 +12,18 @@
   <rect x="3" y="3" width="564" height="1134" rx="12" class="tag-border" />
 
   <!-- Top Header: 4C NMIMS MPSTME Logo -->
-  <image href="/assets/logo.png" x="65" y="8" width="440" height="140" preserveAspectRatio="xMidYMid meet" />
+  <image href="/assets/logo.png" x="35" y="5" width="500" height="165" preserveAspectRatio="xMidYMid meet" />
 
   <!-- Photo Slot Cutout Area (Where photo is composited) -->
-  <rect x="45" y="155" width="480" height="480" rx="12" class="photo-frame" id="photo-slot" />
+  <rect x="45" y="180" width="480" height="480" rx="12" class="photo-frame" id="photo-slot" />
 
   <!-- Sub-text Below Photo -->
-  <text x="285" y="695" class="sub-text">Scan to apply</text>
+  <text x="285" y="705" class="sub-text">Scan to apply</text>
 
   <!-- Bottom QR Code Container -->
-  <rect x="150" y="725" width="270" height="270" rx="12" class="qr-frame" />
-  <image href="/assets/qr-code.png" x="156" y="731" width="258" height="258" preserveAspectRatio="xMidYMid meet" />
+  <rect x="150" y="730" width="270" height="270" rx="12" class="qr-frame" />
+  <image href="/assets/qr-code.png" x="156" y="736" width="258" height="258" preserveAspectRatio="xMidYMid meet" />
+
+  <!-- Footer Text Below QR Code -->
+  <text x="285" y="1050" font-family="'Inter', -apple-system, sans-serif" font-weight="800" font-size="36" fill="#000000" text-anchor="middle">4C NMIMS</text>
 </svg>

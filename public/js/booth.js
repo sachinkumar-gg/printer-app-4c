@@ -96,10 +96,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Tag outer border
     strokeRoundRect(masterCtx, 3, 3, 564, 1134, 12, '#000000', 6);
 
-    // 2. Draw Top 4C NMIMS MPSTME Logo (Prominent larger size, uncompressed)
+    // 2. Draw Top 4C NMIMS MPSTME Logo (Extra large header size)
     if (isLogoLoaded) {
-      const maxH = 140;
-      const maxW = 440;
+      const maxH = 165;
+      const maxW = 500;
       const aspect = (logoImg.naturalWidth || logoImg.width) / (logoImg.naturalHeight || logoImg.height || 1);
       let logoW = maxH * aspect;
       let logoH = maxH;
@@ -110,22 +110,22 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       const logoX = (570 - logoW) / 2;
-      const logoY = 8 + (140 - logoH) / 2;
+      const logoY = 5 + (165 - logoH) / 2;
 
       masterCtx.drawImage(logoImg, logoX, logoY, logoW, logoH);
     } else {
-      masterCtx.font = '900 72px Inter, sans-serif';
+      masterCtx.font = '900 80px Inter, sans-serif';
       masterCtx.fillStyle = '#000000';
       masterCtx.textAlign = 'center';
-      masterCtx.fillText('4C', 285, 100);
+      masterCtx.fillText('4C', 285, 110);
     }
 
     // 3. Draw Photo Frame Background (F4F4F5 gray placeholder)
     masterCtx.fillStyle = '#F4F4F5';
     masterCtx.beginPath();
-    masterCtx.roundRect(45, 155, 480, 480, 12);
+    masterCtx.roundRect(45, 180, 480, 480, 12);
     masterCtx.fill();
-    strokeRoundRect(masterCtx, 45, 155, 480, 480, 12, '#000000', 6);
+    strokeRoundRect(masterCtx, 45, 180, 480, 480, 12, '#000000', 6);
 
     // 4. Center-crop Video Frame to 1:1 Square Slot (480x480) with boosted contrast
     if (video.readyState === video.HAVE_ENOUGH_DATA) {
@@ -136,17 +136,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const sx = (vw - minDim) / 2;
       const sy = (vh - minDim) / 2;
 
-      // Clip context to rounded rect photo slot (x=45, y=155, w=480, h=480, r=12)
+      // Clip context to rounded rect photo slot (x=45, y=180, w=480, h=480, r=12)
       masterCtx.save();
       masterCtx.beginPath();
-      masterCtx.roundRect(45, 155, 480, 480, 12);
+      masterCtx.roundRect(45, 180, 480, 480, 12);
       masterCtx.clip();
 
       // Apply light contrast & clarity boost filter for optimal thermal printing
       masterCtx.filter = 'contrast(1.20) brightness(1.05) saturate(1.08)';
 
       // Mirror horizontally to match natural webcam feel
-      masterCtx.translate(45 + 480, 155);
+      masterCtx.translate(45 + 480, 180);
       masterCtx.scale(-1, 1);
 
       // Draw cropped video frame inside photo slot
@@ -154,19 +154,19 @@ document.addEventListener('DOMContentLoaded', () => {
       masterCtx.restore();
 
       // Re-apply frame border over video
-      strokeRoundRect(masterCtx, 45, 155, 480, 480, 12, '#000000', 6);
+      strokeRoundRect(masterCtx, 45, 180, 480, 480, 12, '#000000', 6);
     }
 
     // 5. Draw Sub-text "Scan to apply" Below Photo
     masterCtx.font = '700 32px Inter, sans-serif';
     masterCtx.fillStyle = '#111111';
     masterCtx.textAlign = 'center';
-    masterCtx.fillText('Scan to apply', 285, 695);
+    masterCtx.fillText('Scan to apply', 285, 705);
 
-    // 6. Draw Bottom QR Code Box & Image (Larger 280x280 size)
+    // 6. Draw Bottom QR Code Box & Image (270x270 size)
     const qrBoxSize = 270;
     const qrBoxX = (570 - qrBoxSize) / 2; // 150
-    const qrBoxY = 725;
+    const qrBoxY = 730;
     strokeRoundRect(masterCtx, qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 12, '#000000', 5);
 
     if (isQrLoaded) {
@@ -179,6 +179,12 @@ document.addEventListener('DOMContentLoaded', () => {
         qrBoxSize - (qrPadding * 2)
       );
     }
+
+    // 7. Draw Footer Text "4C NMIMS" Below QR Code
+    masterCtx.font = '800 36px Inter, sans-serif';
+    masterCtx.fillStyle = '#000000';
+    masterCtx.textAlign = 'center';
+    masterCtx.fillText('4C NMIMS', 285, 1050);
 
     // 7. Mirror master canvas to visible sidebar preview canvas
     previewCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
