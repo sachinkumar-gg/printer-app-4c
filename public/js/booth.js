@@ -17,15 +17,16 @@ document.addEventListener('DOMContentLoaded', () => {
   masterCanvas.height = 1140;
   const masterCtx = masterCanvas.getContext('2d');
 
-  // Load master SVG template graphic
-  const templateImg = new Image();
-  templateImg.src = '/assets/template.svg';
-  let isTemplateLoaded = false;
+  // Load graphic assets: Logo and QR Code
+  const logoImg = new Image();
+  logoImg.src = '/assets/logo.png';
+  let isLogoLoaded = false;
+  logoImg.onload = () => { isLogoLoaded = true; };
 
-  templateImg.onload = () => {
-    isTemplateLoaded = true;
-    renderPreview();
-  };
+  const qrImg = new Image();
+  qrImg.src = '/assets/qr-code.png';
+  let isQrLoaded = false;
+  qrImg.onload = () => { isQrLoaded = true; };
 
   // Status helper
   function setStatus(status, message) {
@@ -67,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Continuous live preview loop to show video frame in sidebar canvas
   function startLivePreviewLoop() {
     function loop() {
-      if (video.readyState === video.HAVE_ENOUGH_DATA && isTemplateLoaded) {
+      if (video.readyState === video.HAVE_ENOUGH_DATA) {
         renderPreview();
       }
       requestAnimationFrame(loop);
@@ -75,15 +76,44 @@ document.addEventListener('DOMContentLoaded', () => {
     loop();
   }
 
-  // Render template + center-cropped photo onto canvas
+  // Helper to draw a rounded rectangle
+  function strokeRoundRect(ctx, x, y, width, height, radius, strokeStyle, lineWidth) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(x, y, width, height, radius);
+    ctx.strokeStyle = strokeStyle;
+    ctx.lineWidth = lineWidth;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Render template + center-cropped photo onto master canvas
   function renderPreview() {
-    if (!isTemplateLoaded) return;
+    // 1. Draw Master Tag Container (White thermal paper background with border)
+    masterCtx.fillStyle = '#FFFFFF';
+    masterCtx.fillRect(0, 0, 570, 1140);
 
-    // 1. Draw Template SVG Base onto Master Canvas
-    masterCtx.clearRect(0, 0, masterCanvas.width, masterCanvas.height);
-    masterCtx.drawImage(templateImg, 0, 0, 570, 1140);
+    // Tag outer border
+    strokeRoundRect(masterCtx, 3, 3, 564, 1134, 12, '#000000', 6);
 
-    // 2. Center-crop Video Frame to 1:1 Square Slot (480x480)
+    // 2. Draw Top 4C NMIMS MPSTME Logo
+    if (isLogoLoaded) {
+      masterCtx.drawImage(logoImg, 135, 15, 300, 125);
+    } else {
+      masterCtx.font = '900 64px Inter, sans-serif';
+      masterCtx.fillStyle = '#000000';
+      masterCtx.textAlign = 'center';
+      masterCtx.fillText('4C', 285, 100);
+    }
+
+    // 3. Draw Photo Frame Background (F4F4F5 gray placeholder)
+    masterCtx.fillStyle = '#F4F4F5';
+    masterCtx.beginPath();
+    masterCtx.roundRect(45, 150, 480, 480, 12);
+    masterCtx.fill();
+    strokeRoundRect(masterCtx, 45, 150, 480, 480, 12, '#000000', 6);
+
+    // 4. Center-crop Video Frame to 1:1 Square Slot (480x480)
     if (video.readyState === video.HAVE_ENOUGH_DATA) {
       const vw = video.videoWidth;
       const vh = video.videoHeight;
@@ -92,22 +122,38 @@ document.addEventListener('DOMContentLoaded', () => {
       const sx = (vw - minDim) / 2;
       const sy = (vh - minDim) / 2;
 
-      // Save context & apply clipping mask matching rounded rect slot (x=45, y=150, w=480, h=480, r=12)
+      // Clip context to rounded rect photo slot (x=45, y=150, w=480, h=480, r=12)
       masterCtx.save();
       masterCtx.beginPath();
       masterCtx.roundRect(45, 150, 480, 480, 12);
       masterCtx.clip();
 
-      // Mirror horizontally to match webcam feel
+      // Mirror horizontally to match natural webcam feel
       masterCtx.translate(45 + 480, 150);
       masterCtx.scale(-1, 1);
 
       // Draw cropped video frame inside photo slot
       masterCtx.drawImage(video, sx, sy, minDim, minDim, 0, 0, 480, 480);
       masterCtx.restore();
+
+      // Re-apply frame border over video
+      strokeRoundRect(masterCtx, 45, 150, 480, 480, 12, '#000000', 6);
     }
 
-    // 3. Mirror master canvas to visible sidebar preview canvas
+    // 5. Draw Sub-text "Scan to apply" Below Photo
+    masterCtx.font = '700 32px Inter, sans-serif';
+    masterCtx.fillStyle = '#111111';
+    masterCtx.textAlign = 'center';
+    masterCtx.fillText('Scan to apply', 285, 700);
+
+    // 6. Draw Bottom QR Code Box & Image
+    strokeRoundRect(masterCtx, 165, 745, 240, 240, 12, '#000000', 4);
+
+    if (isQrLoaded) {
+      masterCtx.drawImage(qrImg, 170, 750, 230, 230);
+    }
+
+    // 7. Mirror master canvas to visible sidebar preview canvas
     previewCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
     previewCtx.drawImage(masterCanvas, 0, 0, previewCanvas.width, previewCanvas.height);
   }
