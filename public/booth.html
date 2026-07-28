@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4C Photobooth — Kiosk Mode</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- App Header Bar -->
+  <header class="app-header">
+    <div class="brand-badge">
+      <span class="brand-logo-text gradient-text">4C</span>
+      <span class="brand-tagline">Film & Media Photobooth</span>
+    </div>
+
+    <div id="status-pill" class="status-pill" data-status="disconnected">
+      <span class="status-dot"></span>
+      <span id="status-text">Connecting Camera...</span>
+    </div>
+  </header>
+
+  <!-- Main Kiosk Layout -->
+  <main class="booth-container">
+    <!-- Camera Viewport Area -->
+    <section class="viewport-section glass-panel">
+      <div class="video-wrapper">
+        <video id="booth-video" autoplay playsinline muted></video>
+        
+        <!-- Countdown Overlay -->
+        <div id="countdown-overlay" class="countdown-overlay">
+          <span id="countdown-number" class="countdown-number">3</span>
+        </div>
+
+        <!-- Shutter Flash -->
+        <div id="shutter-flash" class="shutter-flash"></div>
+      </div>
+    </section>
+
+    <!-- Sidebar Controls -->
+    <aside class="control-sidebar glass-panel">
+      <!-- Tag Canvas Live Preview -->
+      <div class="preview-tag-card">
+        <h3>57mm Print Tag Preview</h3>
+        <canvas id="tag-preview-canvas" width="570" height="1140"></canvas>
+      </div>
+
+      <!-- Action Button -->
+      <button id="btn-capture" class="btn-capture" disabled>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+        <span>Take Photo</span>
+      </button>
+    </aside>
+  </main>
+
+  <script src="/js/booth.js"></script>
+</body>
+</html>

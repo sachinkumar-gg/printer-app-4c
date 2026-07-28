@@ -1,0 +1,14 @@
+{
+  "name": "printer-app-4c",
+  "version": "1.0.0",
+  "description": "4C Film & Media Showcase Photobooth Application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "generate-template": "node scripts/generate_template.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "cors": "^2.8.5"
+  }
+}

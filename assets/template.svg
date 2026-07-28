@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 1140" width="570" height="1140">
+  <defs>
+    <style>
+      .brand-title { font-family: 'Inter', -apple-system, sans-serif; font-weight: 900; font-size: 72px; fill: #000000; text-anchor: middle; letter-spacing: -2px; }
+      .sub-text { font-family: 'Inter', -apple-system, sans-serif; font-weight: 700; font-size: 32px; fill: #111111; text-anchor: middle; letter-spacing: 0.5px; }
+      .tag-border { stroke: #000000; stroke-width: 6; fill: none; }
+      .photo-frame { stroke: #000000; stroke-width: 6; fill: #F4F4F5; }
+      .qr-frame { stroke: #000000; stroke-width: 5; fill: #FFFFFF; }
+    </style>
+  </defs>
+
+  <!-- Outer Tag Boundary (57mm Thermal Layout) -->
+  <rect x="3" y="3" width="564" height="1134" rx="12" fill="#FFFFFF" class="tag-border" />
+
+  <!-- Top Header: 4C -->
+  <text x="285" y="115" class="brand-title">4 C</text>
+
+  <!-- Photo Slot Cutout Area (Where photo is composited) -->
+  <rect x="45" y="150" width="480" height="480" rx="12" class="photo-frame" id="photo-slot" />
+
+  <!-- Sub-text Below Photo -->
+  <text x="285" y="710" class="sub-text">Scan to apply</text>
+
+  <!-- QR Code Frame at Bottom -->
+  <rect x="185" y="760" width="200" height="200" rx="8" class="qr-frame" />
+
+  <!-- Static QR Code Graphic Pattern -->
+  <g transform="translate(195, 770)">
+    <!-- QR Code Positioning Squares (Top-Left, Top-Right, Bottom-Left) -->
+    <rect x="0" y="0" width="45" height="45" fill="#000000"/>
+    <rect x="8" y="8" width="29" height="29" fill="#FFFFFF"/>
+    <rect x="16" y="16" width="13" height="13" fill="#000000"/>
+
+    <rect x="135" y="0" width="45" height="45" fill="#000000"/>
+    <rect x="143" y="8" width="29" height="29" fill="#FFFFFF"/>
+    <rect x="151" y="16" width="13" height="13" fill="#000000"/>
+
+    <rect x="0" y="135" width="45" height="45" fill="#000000"/>
+    <rect x="8" y="143" width="29" height="29" fill="#FFFFFF"/>
+    <rect x="16" y="151" width="13" height="13" fill="#000000"/>
+
+    <!-- Decorative QR Data Pattern -->
+    <rect x="60" y="10" width="15" height="15" fill="#000000"/>
+    <rect x="85" y="10" width="35" height="10" fill="#000000"/>
+    <rect x="60" y="30" width="25" height="15" fill="#000000"/>
+    <rect x="95" y="30" width="25" height="15" fill="#000000"/>
+
+    <rect x="10" y="60" width="35" height="15" fill="#000000"/>
+    <rect x="55" y="60" width="20" height="20" fill="#000000"/>
+    <rect x="85" y="55" width="40" height="15" fill="#000000"/>
+    <rect x="135" y="60" width="35" height="20" fill="#000000"/>
+
+    <rect x="10" y="85" width="20" height="35" fill="#000000"/>
+    <rect x="40" y="90" width="30" height="15" fill="#000000"/>
+    <rect x="80" y="80" width="20" height="40" fill="#000000"/>
+    <rect x="110" y="85" width="30" height="15" fill="#000000"/>
+    <rect x="150" y="90" width="20" height="30" fill="#000000"/>
+
+    <rect x="60" y="135" width="25" height="20" fill="#000000"/>
+    <rect x="95" y="130" width="30" height="25" fill="#000000"/>
+    <rect x="135" y="140" width="25" height="30" fill="#000000"/>
+    <rect x="60" y="160" width="65" height="15" fill="#000000"/>
+  </g>
+</svg>

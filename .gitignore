@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+
+# Captures / Generated Outputs (Keep directory structure via .gitkeep)
+captures/raw/*
+!captures/raw/.gitkeep
+captures/final/*
+!captures/final/.gitkeep
+
+# macOS System & OS Files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Logs & Environment
+*.log
+.env
+.env.local
+
+# Editor directories
+.vscode/
+.idea/
