@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -125,13 +126,39 @@ app.post('/api/capture', (req, res) => {
   }
 });
 
+// Helper to get local network IPv4 addresses
+function getNetworkIPs() {
+  const interfaces = os.networkInterfaces();
+  const addresses = [];
+  for (const name of Object.keys(interfaces)) {
+    for (const net of interfaces[name]) {
+      // Filter for IPv4 and non-internal loopback addresses
+      if ((net.family === 'IPv4' || net.family === 4) && !net.internal) {
+        addresses.push({ interface: name, address: net.address });
+      }
+    }
+  }
+  return addresses;
+}
+
 // Start Server
 const server = app.listen(PORT, '0.0.0.0', () => {
+  const networkIPs = getNetworkIPs();
   console.log(`=================================================`);
-  console.log(` 4C Photobooth Server Running!`);
-  console.log(` Local URL:    http://localhost:${PORT}`);
-  console.log(` Booth Screen: http://localhost:${PORT}/booth`);
-  console.log(` Phone Gallery: http://localhost:${PORT}/gallery`);
+  console.log(` 🚀 4C Photobooth Server Running!`);
+  console.log(`-------------------------------------------------`);
+  console.log(` 💻 Localhost (MacBook Screen):`);
+  console.log(`    Booth Kiosk:   http://localhost:${PORT}/booth`);
+  console.log(`    Gallery:       http://localhost:${PORT}/gallery`);
+  console.log(`-------------------------------------------------`);
+  if (networkIPs.length > 0) {
+    console.log(` 📱 Phone Gallery Network URLs (Hotspot / LAN):`);
+    networkIPs.forEach((net) => {
+      console.log(`    👉 http://${net.address}:${PORT}/gallery  (${net.interface})`);
+    });
+  } else {
+    console.log(` 📱 Network IP: Connect to Wi-Fi / Hotspot for LAN IP`);
+  }
   console.log(`=================================================`);
 });
 
