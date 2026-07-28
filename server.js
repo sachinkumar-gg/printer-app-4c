@@ -126,7 +126,7 @@ app.post('/api/capture', (req, res) => {
 });
 
 // Start Server
-app.listen(PORT, '0.0.0.0', () => {
+const server = app.listen(PORT, '0.0.0.0', () => {
   console.log(`=================================================`);
   console.log(` 4C Photobooth Server Running!`);
   console.log(` Local URL:    http://localhost:${PORT}`);
@@ -134,3 +134,16 @@ app.listen(PORT, '0.0.0.0', () => {
   console.log(` Phone Gallery: http://localhost:${PORT}/gallery`);
   console.log(`=================================================`);
 });
+
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`\n[Error] Port ${PORT} is already in use by another process.`);
+    console.error(`To fix this:`);
+    console.error(`  1. Kill the process on port ${PORT}: npx kill-port ${PORT}`);
+    console.error(`  2. Or run on a different port: PORT=8001 npm start\n`);
+    process.exit(1);
+  } else {
+    console.error('Server error:', err);
+  }
+});
+
