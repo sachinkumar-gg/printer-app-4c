@@ -96,9 +96,23 @@ document.addEventListener('DOMContentLoaded', () => {
     // Tag outer border
     strokeRoundRect(masterCtx, 3, 3, 564, 1134, 12, '#000000', 6);
 
-    // 2. Draw Top 4C NMIMS MPSTME Logo
+    // 2. Draw Top 4C NMIMS MPSTME Logo (Proportional scaling - never compressed)
     if (isLogoLoaded) {
-      masterCtx.drawImage(logoImg, 135, 15, 300, 125);
+      const maxH = 125;
+      const maxW = 360;
+      const aspect = (logoImg.naturalWidth || logoImg.width) / (logoImg.naturalHeight || logoImg.height || 1);
+      let logoW = maxH * aspect;
+      let logoH = maxH;
+
+      if (logoW > maxW) {
+        logoW = maxW;
+        logoH = maxW / aspect;
+      }
+
+      const logoX = (570 - logoW) / 2;
+      const logoY = 10 + (130 - logoH) / 2;
+
+      masterCtx.drawImage(logoImg, logoX, logoY, logoW, logoH);
     } else {
       masterCtx.font = '900 64px Inter, sans-serif';
       masterCtx.fillStyle = '#000000';
