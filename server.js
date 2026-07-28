@@ -33,6 +33,10 @@ app.use('/captures', express.static(CAPTURES_DIR));
 app.use(express.static(PUBLIC_DIR));
 
 // Route Shortcuts
+app.get('/', (req, res) => {
+  res.redirect('/gallery');
+});
+
 app.get('/booth', (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'booth.html'));
 });
@@ -154,7 +158,7 @@ const server = app.listen(PORT, '0.0.0.0', () => {
   if (networkIPs.length > 0) {
     console.log(` 📱 Phone Gallery Network URLs (Hotspot / LAN):`);
     networkIPs.forEach((net) => {
-      console.log(`    👉 http://${net.address}:${PORT}/gallery  (${net.interface})`);
+      console.log(`    👉 http://${net.address}:${PORT}  (${net.interface})`);
     });
   } else {
     console.log(` 📱 Network IP: Connect to Wi-Fi / Hotspot for LAN IP`);
